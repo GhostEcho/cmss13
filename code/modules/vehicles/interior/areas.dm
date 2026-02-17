@@ -5,6 +5,7 @@
 	icon = 'icons/turf/areas_interiors.dmi'
 	icon_state = "interior"
 	base_lighting_alpha = 255
+	flags_area = AREA_NOTUNNEL
 
 	ambience_exterior = 'sound/ambience/vehicle_interior1.ogg'
 	sound_environment = SOUND_ENVIRONMENT_ROOM
@@ -30,7 +31,7 @@
 	icon_state = "van"
 
 /area/interior/vehicle/clf_van
-	name = "clf van interior"
+	name = "CLF van interior"
 	icon_state = "van"
 
 /area/interior/vehicle/box_van
@@ -44,3 +45,8 @@
 /area/interior/vehicle/arc
 	name = "\improper ARC interior"
 	icon_state = "arc"
+
+/area/interior/vehicle/blackfoot
+	name = "blackfoot interior"
+	ambience_exterior = 'sound/vehicles/vtol/interior.ogg'
+	base_lighting_alpha = 0

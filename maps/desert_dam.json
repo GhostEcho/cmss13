@@ -20,6 +20,9 @@
         "/datum/equipment_preset/survivor/civilian_unique",
         "/datum/equipment_preset/survivor/hybrisa/fire_fighter"
     ],
+    "CO_insert_survivor_types": [
+        "/datum/equipment_preset/survivor/clf/coordinator"
+    ],
     "defcon_triggers": [
         3300,
         2100,
@@ -33,7 +36,21 @@
     "monkey_types": [
         "stok"
     ],
-    "traits": [{ "Ground": true }],
+    "traits": [
+        {
+            "Ground": true,
+            "Up": 1
+        },
+        {
+            "Ground": true,
+            "Up": 1,
+            "Down": -1
+        },
+        {
+            "Ground": true,
+            "Down": -1
+        }
+    ],
     "nightmare_path": "maps/Nightmare/maps/DesertDam/",
     "xvx_hives": {
         "xeno_hive_alpha": 0,

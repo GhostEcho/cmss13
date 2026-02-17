@@ -84,7 +84,7 @@
 	skull = /obj/item/skull/burrower
 	pelt = /obj/item/pelt/burrower
 
-/mob/living/carbon/xenomorph/burrower/ex_act(severity)
+/mob/living/carbon/xenomorph/burrower/ex_act(severity, direction, datum/cause_data/cause_data, pierce=0, enviro=FALSE)
 	if(HAS_TRAIT(src, TRAIT_ABILITY_BURROWED))
 		return
 	..()
@@ -374,6 +374,10 @@
 		to_chat(xenomorph, SPAN_XENOWARNING("We can't dig a tunnel with this object in the way."))
 		return
 
+	if(locate(/obj/effect/tunnel_blocker) in xenomorph.loc)
+		to_chat(xenomorph, SPAN_XENOWARNING("We can't dig a tunnel with this object in the way."))
+		return
+
 	if(xenomorph.tunnel_delay)
 		to_chat(xenomorph, SPAN_XENOWARNING("We are not ready to dig a tunnel again."))
 		return
@@ -435,3 +439,8 @@
 	var/mob/living/carbon/xenomorph/xenomorph = owner
 	to_chat(xenomorph, SPAN_NOTICE("We are ready to dig a tunnel again."))
 	xenomorph.tunnel_delay = 0
+
+/mob/living/carbon/xenomorph/burrower/try_fill_trap(obj/effect/alien/resin/trap/target)
+	. = ..()
+	if(.)
+		target.set_state(RESIN_TRAP_ACID3)
